@@ -1,4 +1,4 @@
-"""Eight short Python lessons for the learning UI.
+"""Short Python lessons for the learning UI.
 
 The API returns these fields to the browser. Solution code stays in the tests.
 """
@@ -99,6 +99,102 @@ LESSONS = [
         "starter": "def double(n):\n    return n\n\nprint(double(21))\n",
         "task": "Make double return twice its input, then print double(21).",
         "expected": "42",
+    },
+    {
+        "id": "else",
+        "title": "Handle the other case",
+        "explanation": (
+            "else runs when the if test is false. It sits at the same indent as if, "
+            "with its own colon and indented lines."
+        ),
+        "example": 'n = 0\nif n > 0:\n    print("positive")\nelse:\n    print("not positive")\n',
+        "starter": 'n = 0\nif n > 0:\n    print("positive")\nelse:\n    print("zero")\n',
+        "task": "In the else branch, print not positive.",
+        "expected": "not positive",
+    },
+    {
+        "id": "elif",
+        "title": "Add another test",
+        "explanation": (
+            "elif is a second if, checked only when the first test is false. "
+            "Python keeps the first branch that is true."
+        ),
+        "example": 'score = 85\nif score >= 90:\n    print("A")\nelif score >= 80:\n    print("B")\nelse:\n    print("C")\n',
+        "starter": 'score = 85\nif score >= 90:\n    print("A")\nelif score >= 90:\n    print("B")\nelse:\n    print("C")\n',
+        "task": "Make a score of 85 print B.",
+        "expected": "B",
+    },
+    {
+        "id": "while",
+        "title": "Repeat with while",
+        "explanation": (
+            "while repeats as long as its test stays true. Something inside the "
+            "block has to change, or the loop never stops."
+        ),
+        "example": "n = 1\nwhile n <= 3:\n    print(n)\n    n = n + 1\n",
+        "starter": "n = 1\nwhile n < 3:\n    print(n)\n    n = n + 1\n",
+        "task": "Print 1, 2, and 3, each on its own line.",
+        "expected": "1\n2\n3",
+    },
+    {
+        "id": "dictionaries",
+        "title": "Look up a dictionary",
+        "explanation": (
+            "A dictionary pairs keys with values, inside curly braces. "
+            'person["city"] reads the value stored under the key "city".'
+        ),
+        "example": 'person = {"name": "Ada", "city": "London"}\nprint(person["city"])\n',
+        "starter": 'person = {"name": "Ada", "city": "London"}\nprint(person["name"])\n',
+        "task": "Print the city.",
+        "expected": "London",
+    },
+    {
+        "id": "length",
+        "title": "Count with len",
+        "explanation": (
+            "len() counts the items in a string or a list. "
+            'len("Python") is 6, because the word has six characters.'
+        ),
+        "example": 'print(len("Python"))\n',
+        "starter": 'word = "Py"\nprint(len(word))\n',
+        "task": "Make word the text Python, then print its length.",
+        "expected": "6",
+    },
+    {
+        "id": "methods",
+        "title": "Call a text method",
+        "explanation": (
+            "A method is a function attached to a value with a dot. "
+            "upper() returns a new string in capital letters."
+        ),
+        "example": 'print("ada".upper())\n',
+        "starter": 'print("ada".lower())\n',
+        "task": "Print ADA.",
+        "expected": "ADA",
+    },
+    {
+        "id": "remainder",
+        "title": "Find the remainder",
+        "explanation": (
+            "% gives what is left after division. 17 % 5 is 2, "
+            "because 5 goes into 17 three times with 2 left over."
+        ),
+        "example": "print(17 % 5)\n",
+        "starter": "print(17 % 2)\n",
+        "task": "Print the remainder of 17 divided by 5.",
+        "expected": "2",
+    },
+    {
+        "id": "append",
+        "title": "Add to a list",
+        "explanation": (
+            "append() adds one item at the end of a list. "
+            "The list changes in place. The new last item is index -1."
+        ),
+        "example": 'colors = ["red"]\ncolors.append("blue")\nprint(colors[-1])\n',
+        "starter": 'colors = ["red"]\ncolors.append("green")\nprint(colors[-1])\n',
+        "task": "Append blue, then print the last item.",
+        "expected": "blue",
     },
 ]
 

@@ -20,6 +20,14 @@ SOLUTIONS = {
     "decisions": 'n = 5\nif n > 0:\n    print("positive")\n',
     "loops": "for n in range(1, 4):\n    print(n)\n",
     "functions": "def double(n):\n    return n * 2\n\nprint(double(21))\n",
+    "else": 'n = 0\nif n > 0:\n    print("positive")\nelse:\n    print("not positive")\n',
+    "elif": 'score = 85\nif score >= 90:\n    print("A")\nelif score >= 80:\n    print("B")\nelse:\n    print("C")\n',
+    "while": "n = 1\nwhile n <= 3:\n    print(n)\n    n = n + 1\n",
+    "dictionaries": 'person = {"name": "Ada", "city": "London"}\nprint(person["city"])\n',
+    "length": 'word = "Python"\nprint(len(word))\n',
+    "methods": 'print("ada".upper())\n',
+    "remainder": "print(17 % 5)\n",
+    "append": 'colors = ["red"]\ncolors.append("blue")\nprint(colors[-1])\n',
 }
 
 
@@ -106,7 +114,7 @@ class ApiTests(unittest.TestCase):
         self.assertIn("Learn Python", page)
         status, payload = self._request("GET", "/api/lessons")
         self.assertEqual(status, 200)
-        self.assertEqual(payload["count"], 8)
+        self.assertEqual(payload["count"], len(LESSONS))
         self.assertNotIn("solution", payload["lessons"][0])
         status, checked = self._request(
             "POST",
