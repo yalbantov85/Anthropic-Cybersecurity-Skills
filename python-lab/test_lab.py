@@ -28,6 +28,14 @@ SOLUTIONS = {
     "methods": 'print("ada".upper())\n',
     "remainder": "print(17 % 5)\n",
     "append": 'colors = ["red"]\ncolors.append("blue")\nprint(colors[-1])\n',
+    "slicing": 'print("Python"[0:3])\n',
+    "comprehension": "squares = [n * n for n in range(1, 4)]\nprint(squares[2])\n",
+    "dictcomp": 'words = ["Ada", "Be"]\nlengths = {word: len(word) for word in words}\nprint(lengths["Ada"])\n',
+    "defaults": 'def greet(name="Ada"):\n    return "Hello, " + name\n\nprint(greet())\n',
+    "recursion": "def factorial(n):\n    if n <= 1:\n        return 1\n    return n * factorial(n - 1)\n\nprint(factorial(4))\n",
+    "classes": 'class Greeter:\n    def __init__(self, name):\n        self.name = name\n\n    def hello(self):\n        return "Hello, " + self.name\n\nprint(Greeter("Ada").hello())\n',
+    "exceptions": 'def parse(text):\n    try:\n        return int(text)\n    except ValueError:\n        return 0\n\nprint(parse("nope"))\n',
+    "enumerate": 'names = ["Ada", "Grace"]\nfor index, name in enumerate(names, start=1):\n    if index == 2:\n        print(name)\n',
 }
 
 
@@ -37,7 +45,13 @@ class ValidateTests(unittest.TestCase):
 
     def test_import_is_rejected(self):
         message = validate_source("import os\nprint(os.getcwd())\n")
-        self.assertIn("everyday Python", message)
+        self.assertIn("Imports are not available", message)
+
+    def test_class_init_is_allowed(self):
+        message = validate_source(
+            "class Box:\n    def __init__(self, n):\n        self.n = n\nprint(Box(1).n)\n"
+        )
+        self.assertIsNone(message)
 
     def test_dunder_attribute_is_rejected(self):
         message = validate_source("print(print.__class__)\n")

@@ -196,6 +196,103 @@ LESSONS = [
         "task": "Append blue, then print the last item.",
         "expected": "blue",
     },
+    {
+        "id": "slicing",
+        "title": "Slice a sequence",
+        "explanation": (
+            "A slice takes a section of a string or a list. "
+            "The start index is included and the stop index is not. "
+            '"Python"[0:3] is the first three characters.'
+        ),
+        "example": 'print("Python"[0:2])\n',
+        "starter": 'print("Python"[0:2])\n',
+        "task": "Print the first three characters of Python.",
+        "expected": "Pyt",
+    },
+    {
+        "id": "comprehension",
+        "title": "Build a list in one line",
+        "explanation": (
+            "A list comprehension builds a list from a loop written inside brackets. "
+            "[n * n for n in range(1, 4)] is [1, 4, 9]."
+        ),
+        "example": "squares = [n * n for n in range(1, 4)]\nprint(squares)\n",
+        "starter": "squares = [n for n in range(1, 4)]\nprint(squares[2])\n",
+        "task": "Square each number, then print the last square.",
+        "expected": "9",
+    },
+    {
+        "id": "dictcomp",
+        "title": "Build a dictionary in one line",
+        "explanation": (
+            "A dictionary comprehension builds key and value pairs inside curly braces. "
+            "{word: len(word) for word in words} maps each word to its length."
+        ),
+        "example": 'words = ["Ada", "Be"]\nlengths = {word: len(word) for word in words}\nprint(lengths["Be"])\n',
+        "starter": 'words = ["Ada", "Be"]\nlengths = {word: 1 for word in words}\nprint(lengths["Ada"])\n',
+        "task": "Map each word to its length, then print the length of Ada.",
+        "expected": "3",
+    },
+    {
+        "id": "defaults",
+        "title": "Give a parameter a default",
+        "explanation": (
+            "A default is the value a parameter uses when the caller leaves it out. "
+            'def greet(name="Ada") lets greet() run with no argument.'
+        ),
+        "example": 'def greet(name="Ada"):\n    return "Hello, " + name\n\nprint(greet())\n',
+        "starter": 'def greet(name="Sam"):\n    return "Hello, " + name\n\nprint(greet())\n',
+        "task": "Make greet() with no argument print Hello, Ada.",
+        "expected": "Hello, Ada",
+    },
+    {
+        "id": "recursion",
+        "title": "Call a function from itself",
+        "explanation": (
+            "A recursive function calls itself with a smaller problem, "
+            "and stops at a base case. factorial(4) is 4 * 3 * 2 * 1."
+        ),
+        "example": "def factorial(n):\n    if n <= 1:\n        return 1\n    return n * factorial(n - 1)\n\nprint(factorial(3))\n",
+        "starter": "def factorial(n):\n    if n <= 1:\n        return 1\n    return n\n\nprint(factorial(4))\n",
+        "task": "Make factorial call itself, then print factorial(4).",
+        "expected": "24",
+    },
+    {
+        "id": "classes",
+        "title": "Define a class",
+        "explanation": (
+            "A class describes objects. __init__ runs when you create one and stores "
+            "values on self. Other methods use those values."
+        ),
+        "example": 'class Greeter:\n    def __init__(self, name):\n        self.name = name\n\n    def hello(self):\n        return "Hello, " + self.name\n\nprint(Greeter("Ada").hello())\n',
+        "starter": "class Greeter:\n    def __init__(self, name):\n        self.name = name\n\n    def hello(self):\n        return self.name\n\nprint(Greeter(\"Ada\").hello())\n",
+        "task": "Make hello return Hello, Ada.",
+        "expected": "Hello, Ada",
+    },
+    {
+        "id": "exceptions",
+        "title": "Catch an error",
+        "explanation": (
+            "try runs code that might fail. except names the error to handle. "
+            'int("nope") raises ValueError, and the except branch can return something else.'
+        ),
+        "example": 'def parse(text):\n    try:\n        return int(text)\n    except ValueError:\n        return 0\n\nprint(parse("12"))\n',
+        "starter": 'def parse(text):\n    try:\n        return int(text)\n    except ValueError:\n        return -1\n\nprint(parse("nope"))\n',
+        "task": "When the text is not a number, return 0.",
+        "expected": "0",
+    },
+    {
+        "id": "enumerate",
+        "title": "Number the items",
+        "explanation": (
+            "enumerate pairs each item with a count. "
+            "enumerate(names, start=1) yields 1 with the first name, then 2 with the next."
+        ),
+        "example": 'names = ["Ada", "Grace"]\nfor index, name in enumerate(names, start=1):\n    print(index)\n',
+        "starter": 'names = ["Ada", "Grace"]\nfor index, name in enumerate(names, start=1):\n    if index == 2:\n        print(index)\n',
+        "task": "When the count is 2, print the name instead of the count.",
+        "expected": "Grace",
+    },
 ]
 
 

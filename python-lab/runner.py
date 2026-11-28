@@ -41,23 +41,18 @@ BANNED_NAMES = {
     "super",
 }
 
+# Method names a class lesson needs. Attribute access to these stays blocked.
+ALLOWED_DUNDERS = {"__init__", "__str__", "__repr__", "__len__", "__eq__"}
+
 BANNED_NODES = (
-    ast.Import,
-    ast.ImportFrom,
     ast.Global,
     ast.Nonlocal,
-    ast.ClassDef,
     ast.AsyncFunctionDef,
     ast.AsyncFor,
     ast.AsyncWith,
     ast.With,
-    ast.Try,
-    ast.Raise,
     ast.Delete,
     ast.Await,
-    ast.Yield,
-    ast.YieldFrom,
-    ast.Lambda,
 )
 
 
@@ -76,20 +71,25 @@ def validate_source(source):
         return f"Syntax error{line}: {exc.msg}"
 
     for node in ast.walk(tree):
+        if isinstance(node, (ast.Import, ast.ImportFrom)):
+            return "Imports are not available in these lessons."
         if isinstance(node, BANNED_NODES):
-            return (
-                "These lessons run everyday Python: names, print, lists, "
-                "if, for, while, and def."
-            )
-        if isinstance(node, ast.Name) and (
-            node.id in BANNED_NAMES or node.id.startswith("_")
-        ):
+            return "That form is not available in these lessons."
+        if isinstance(node, (ast.FunctionDef, ast.ClassDef)) and _hidden(node.name):
+            return f"`{node.name}` is not available in these lessons."
+        if isinstance(node, ast.arg) and _hidden(node.arg):
+            return f"`{node.arg}` is not available in these lessons."
+        if isinstance(node, ast.Name) and (node.id in BANNED_NAMES or _hidden(node.id)):
             return f"`{node.id}` is not available in these lessons."
         if isinstance(node, ast.Attribute) and (
             node.attr in BANNED_NAMES or node.attr.startswith("_")
         ):
             return f"`.{node.attr}` is not available in these lessons."
     return None
+
+
+def _hidden(name):
+    return name.startswith("_") and name not in ALLOWED_DUNDERS
 
 
 def _clip(text):
