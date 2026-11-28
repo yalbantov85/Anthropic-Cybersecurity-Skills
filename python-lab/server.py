@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Local server for the Python learning UI.
 
-Bind is localhost only. Student programs run through runner.run_python.
+Listens on every interface so a forwarded port can reach it. Student programs
+run through runner.run_python.
 """
 
 import json
@@ -15,7 +16,7 @@ from runner import outputs_match, run_python
 
 STATIC_ROOT = Path(__file__).with_name("static").resolve()
 MAX_BODY_BYTES = 32_000
-HOST = "127.0.0.1"
+HOST = os.environ.get("HOST", "0.0.0.0")
 
 CONTENT_TYPES = {
     ".html": "text/html; charset=utf-8",
@@ -135,7 +136,7 @@ class Handler(BaseHTTPRequestHandler):
 def main():
     port = int(os.environ.get("PORT", "8765"))
     httpd = ThreadingHTTPServer((HOST, port), Handler)
-    print(f"Learn Python at http://{HOST}:{port}", flush=True)
+    print(f"Learn Python listening on {HOST}:{port}", flush=True)
     try:
         httpd.serve_forever()
     except KeyboardInterrupt:
