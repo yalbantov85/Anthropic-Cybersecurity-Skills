@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Learn Python</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/app.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <p class="brand-kicker">Line by line</p>
+        <h1>Learn Python</h1>
+        <p class="brand-note">Eight short lessons. You change one idea, then run it.</p>
+      </div>
+      <ol id="lesson-list" class="lesson-list"></ol>
+      <p id="progress" class="progress">Loading lessons…</p>
+    </aside>
+    <main class="page">
+      <article id="lesson" class="lesson" hidden>
+        <p id="lesson-kicker" class="kicker"></p>
+        <h2 id="lesson-title"></h2>
+        <p id="lesson-explanation" class="explanation"></p>
+
+        <section class="panel">
+          <div class="panel-head">
+            <h3>Example</h3>
+            <button id="run-example" type="button">Run example</button>
+          </div>
+          <pre id="example" class="code-block"></pre>
+        </section>
+
+        <section class="panel your-turn">
+          <div class="panel-head">
+            <h3>Your turn</h3>
+            <p class="shortcut">Ctrl+Enter runs</p>
+          </div>
+          <p id="task" class="task"></p>
+          <p class="goal-line">
+            <span class="goal-label">Goal</span>
+            <code id="goal"></code>
+          </p>
+          <label class="editor-label" for="code">Your program</label>
+          <textarea id="code" spellcheck="false" autocomplete="off" rows="4"></textarea>
+          <div class="actions">
+            <button id="run" class="primary" type="button">Run</button>
+            <button id="check" type="button">Check</button>
+            <button id="reset" class="quiet" type="button">Reset</button>
+          </div>
+          <div id="result" class="result" role="status" aria-live="polite">
+            <p class="hint">Run your program to see what Python prints.</p>
+          </div>
+        </section>
+      </article>
+      <p id="load-error" class="load-error" hidden></p>
+    </main>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>
