@@ -142,6 +142,7 @@ button:disabled { opacity: 0.55; cursor: wait; }
   min-width: 0;
 }
 
+.dashboard h2,
 .lesson h2 {
   margin: 0.15rem 0 0.45rem;
   font-size: 2.15rem;
@@ -300,6 +301,102 @@ textarea {
   color: var(--fail);
 }
 
+#show-dashboard {
+  width: 100%;
+  text-align: left;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--cream);
+  border: 1px solid #4a4038;
+}
+
+#show-dashboard[aria-current="true"] {
+  background: var(--cream);
+  color: var(--ink);
+  border-color: transparent;
+}
+
+.lesson-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.meter {
+  height: 10px;
+  background: #e7dfd2;
+  border-radius: 999px;
+  overflow: hidden;
+  margin: 0 0 1rem;
+}
+
+.meter span {
+  display: block;
+  height: 100%;
+  width: 0%;
+  background: var(--forest);
+}
+
+.dash-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.dash-stat {
+  margin: 0;
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 0.85rem 1rem;
+}
+
+.dash-stat strong {
+  display: block;
+  font-size: 1.8rem;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.dash-stat span {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.card {
+  width: 100%;
+  text-align: left;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--paper-2);
+  padding: 0.85rem 0.95rem;
+  display: grid;
+  gap: 0.2rem;
+}
+
+.card .lesson-num { color: var(--copper-dark); }
+
+.card.done { border-color: #b7d7c4; }
+.card.started { border-color: #e2b399; }
+
+.card .status {
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.card.done .status { color: var(--forest); }
+.card.started .status { color: var(--copper-dark); }
+
 @media (max-width: 800px) {
   .app { grid-template-columns: minmax(0, 1fr); }
   .sidebar {
@@ -320,6 +417,6 @@ textarea {
   }
   .lesson-list button span:nth-child(2) { white-space: nowrap; }
   .page { padding: 1.1rem 1rem 2.5rem; }
-  .lesson h2 { font-size: 1.85rem; }
-  .panel, .code-block, textarea, .result { max-width: 100%; }
+  .dashboard h2, .lesson h2 { font-size: 1.85rem; }
+  .panel, .code-block, textarea, .result, .card, .dash-stat { max-width: 100%; }
 }

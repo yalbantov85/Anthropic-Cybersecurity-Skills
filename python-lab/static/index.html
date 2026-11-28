@@ -15,12 +15,31 @@
         <h1>Learn Python</h1>
         <p class="brand-note">Short lessons. You change one idea, then run it.</p>
       </div>
+      <button id="show-dashboard" type="button">Dashboard</button>
       <ol id="lesson-list" class="lesson-list"></ol>
       <p id="progress" class="progress">Loading lessons…</p>
     </aside>
     <main class="page">
+      <article id="dashboard" class="dashboard" hidden>
+        <p class="kicker">Your progress</p>
+        <h2>Dashboard</h2>
+        <p id="dash-summary" class="explanation"></p>
+        <div class="meter" role="presentation"><span id="dash-meter"></span></div>
+        <div class="dash-stats">
+          <p class="dash-stat"><strong id="stat-done">0</strong><span>Done</span></p>
+          <p class="dash-stat"><strong id="stat-started">0</strong><span>Started</span></p>
+          <p class="dash-stat"><strong id="stat-new">0</strong><span>Not started</span></p>
+        </div>
+        <div class="actions">
+          <button id="continue" class="primary" type="button">Continue</button>
+        </div>
+        <div id="board" class="board"></div>
+      </article>
       <article id="lesson" class="lesson" hidden>
-        <p id="lesson-kicker" class="kicker"></p>
+        <div class="lesson-top">
+          <p id="lesson-kicker" class="kicker"></p>
+          <button id="back-dashboard" class="quiet" type="button">Dashboard</button>
+        </div>
         <h2 id="lesson-title"></h2>
         <p id="lesson-explanation" class="explanation"></p>
 
