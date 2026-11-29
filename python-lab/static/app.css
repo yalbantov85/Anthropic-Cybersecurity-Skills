@@ -1,9 +1,9 @@
 :root {
   --ink: #1e1a16;
   --muted: #5c5348;
-  --paper: #f6f0e6;
-  --paper-2: #fffaf3;
-  --line: #e2d8c8;
+  --paper: #8fd0e0;
+  --paper-2: #f4fbfd;
+  --line: #b7d7e2;
   --walnut: #241f1b;
   --walnut-2: #322b25;
   --cream: #f3ecdf;
@@ -188,7 +188,7 @@ button:disabled { opacity: 0.55; cursor: wait; }
 .code-block {
   margin: 0;
   padding: 0.9rem 1rem;
-  background: #f3eadc;
+  background: #e7f5f8;
   border-radius: 10px;
   overflow: auto;
   white-space: pre-wrap;
@@ -403,7 +403,7 @@ textarea {
 
 .meter {
   height: 10px;
-  background: #e7dfd2;
+  background: #c5e4ec;
   border-radius: 999px;
   overflow: hidden;
   margin: 0 0 1rem;
